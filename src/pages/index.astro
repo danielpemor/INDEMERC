@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indemerc - Líderes en Investigación de Opinión Pública</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #1e3a5f 0%, #8b1a1a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(30, 58, 95, 0.9) 0%, rgba(139, 26, 26, 0.8) 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .counter {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .bg-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231e3a5f' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold text-[#1e3a5f]">INDEMERC</span>
+                    <span class="ml-2 text-sm text-gray-600">Desde 1981</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="flex items-center space-x-8">
+                        <a href="#servicios" class="text-gray-700 hover:text-[#1e3a5f] transition-colors">Servicios</a>
+                        <a href="#nosotros" class="text-gray-700 hover:text-[#1e3a5f] transition-colors">Nosotros</a>
+                        <a href="#contacto" class="bg-[#1e3a5f] text-white px-6 py-2 rounded-md hover:bg-[#152d4a] transition-colors">Contacto</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Video Background -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Video Background (placeholder for actual video) -->
+        <div class="absolute inset-0 w-full h-full">
+            <div class="absolute inset-0 hero-overlay z-10"></div>
+            <!-- En producción, reemplazar con: <video autoplay muted loop class="absolute inset-0 w-full h-full object-cover">
+                <source src="video-opinion-publica.mp4" type="video/mp4">
+            </video> -->
+            <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?q=80&w=2070" alt="Opinión pública" class="absolute inset-0 w-full h-full object-cover">
+        </div>
+        
+        <!-- Hero Content -->
+        <div class="relative z-20 text-center text-white px-4 max-w-5xl mx-auto fade-in">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                La voz del pueblo,<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-300">medida con precisión</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 text-gray-200 max-w-3xl mx-auto">
+                Más de 40 años transformando opiniones en datos confiables para decisiones políticas estratégicas
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#servicios" class="bg-white text-[#1e3a5f] px-8 py-4 rounded-md text-lg font-semibold hover:bg-gray-100 transform hover:scale-105 transition-all">
+                    Conocer servicios
+                </a>
+                <a href="#contacto" class="border-2 border-white text-white px-8 py-4 rounded-md text-lg font-semibold hover:bg-white hover:text-[#1e3a5f] transition-all">
+                    Solicitar estudio
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
+            <i class="fas fa-chevron-down text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- Trust Indicators -->
+    <section class="py-16 bg-white border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-gradient-to-br from-[#8b1a1a] to-[#a02030] rounded-xl p-6 text-center text-white transform hover:scale-105 transition-all fade-in">
+                    <div class="text-4xl font-bold counter">40+</div>
+                    <div class="mt-2 text-sm">Años de experiencia</div>
+                </div>
+                <div class="bg-gradient-to-br from-[#8b1a1a] to-[#a02030] rounded-xl p-6 text-center text-white transform hover:scale-105 transition-all fade-in" style="animation-delay: 0.1s">
+                    <div class="text-4xl font-bold counter">5,000+</div>
+                    <div class="mt-2 text-sm">Estudios realizados</div>
+                </div>
+                <div class="bg-gradient-to-br from-[#8b1a1a] to-[#a02030] rounded-xl p-6 text-center text-white transform hover:scale-105 transition-all fade-in" style="animation-delay: 0.2s">
+                    <div class="text-4xl font-bold counter">17</div>
+                    <div class="mt-2 text-sm">Países con presencia</div>
+                </div>
+                <div class="bg-gradient-to-br from-[#8b1a1a] to-[#a02030] rounded-xl p-6 text-center text-white transform hover:scale-105 transition-all fade-in" style="animation-delay: 0.3s">
+                    <div class="text-4xl font-bold counter">40</div>
+                    <div class="mt-2 text-sm">Investigadores exclusivos</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section - Visual Cards -->
+    <section id="servicios" class="py-20 bg-gray-50 bg-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                    Nuestros <span class="gradient-text">Servicios</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Tres enfoques metodológicos para entender la opinión pública
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 - Cuantitativo -->
+                <div class="card-hover fade-in">
+                    <div class="relative h-96 rounded-xl overflow-hidden shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015" alt="Estudios cuantitativos" class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#1e3a5f] via-[#1e3a5f]/70 to-transparent"></div>
+                        <div class="absolute bottom-0 p-8 text-white">
+                            <div class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-chart-bar text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-3">Estudios Cuantitativos</h3>
+                            <p class="text-gray-200 mb-4">Encuestas electorales, intención de voto, exit polls y conteos rápidos con precisión estadística.</p>
+                            <a href="#" class="inline-flex items-center text-white hover:text-gray-200 transition-colors">
+                                Conocer más <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 2 - Cualitativo -->
+                <div class="card-hover fade-in" style="animation-delay: 0.1s">
+                    <div class="relative h-96 rounded-xl overflow-hidden shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=2070" alt="Estudios cualitativos" class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#8b1a1a] via-[#8b1a1a]/70 to-transparent"></div>
+                        <div class="absolute bottom-0 p-8 text-white">
+                            <div class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-users text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-3">Estudios Cualitativos</h3>
+                            <p class="text-gray-200 mb-4">Grupos focales y entrevistas profundas para entender motivaciones y percepciones del electorado.</p>
+                            <a href="#" class="inline-flex items-center text-white hover:text-gray-200 transition-colors">
+                                Conocer más <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 3 - Online -->
+                <div class="card-hover fade-in" style="animation-delay: 0.2s">
+                    <div class="relative h-96 rounded-xl overflow-hidden shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070" alt="Estudios online" class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#2c5530] via-[#2c5530]/70 to-transparent"></div>
+                        <div class="absolute bottom-0 p-8 text-white">
+                            <div class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center mb-4">
+                                <i class="fas fa-globe text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-3">Estudios Online</h3>
+                            <p class="text-gray-200 mb-4">Investigación digital rápida con resultados en 48 horas y alcance internacional.</p>
+                            <a href="#" class="inline-flex items-center text-white hover:text-gray-200 transition-colors">
+                                Conocer más <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us - Visual Section -->
+    <section id="nosotros" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                        ¿Por qué <span class="gradient-text">Indemerc</span>?
+                    </h2>
+                    <p class="text-xl text-gray-600 mb-8">
+                        Décadas de experiencia respaldando decisiones políticas con datos confiables y metodologías comprobadas.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 bg-[#1e3a5f]/10 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-certificate text-[#1e3a5f] text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900 mb-1">Avalados por INE</h3>
+                                <p class="text-sm text-gray-600">Certificados oficialmente</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 bg-[#8b1a1a]/10 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-users text-[#8b1a1a] text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900 mb-1">Equipo Exclusivo</h3>
+                                <p class="text-sm text-gray-600">Sin subcontrataciones</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 bg-[#2c5530]/10 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-clock text-[#2c5530] text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900 mb-1">Entrega Puntual</h3>
+                                <p class="text-sm text-gray-600">Garantía de tiempos</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 bg-[#b8860b]/10 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-globe text-[#b8860b] text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900 mb-1">Presencia Global</h3>
+                                <p class="text-sm text-gray-600">17 países conectados</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <a href="/nosotros" class="inline-flex items-center text-[#1e3a5f] font-semibold hover:text-[#152d4a] transition-colors">
+                            Conocer nuestra historia <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="fade-in" style="animation-delay: 0.2s">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=2076" alt="Análisis de datos" class="rounded-xl shadow-2xl">
+                        <div class="absolute -bottom-6 -left-6 bg-white rounded-xl shadow-xl p-6 max-w-sm">
+                            <div class="flex items-center mb-3">
+                                <!-- Logo INE placeholder -->
+                                <div class="w-16 h-12 bg-gradient-to-r from-[#c41e3a] to-[#8b1a1a] rounded flex items-center justify-center mr-4">
+                                    <span class="text-white font-bold text-lg">INE</span>
+                                </div>
+                                <div>
+                                    <span class="text-sm font-semibold text-gray-700 block">Instituto Nacional Electoral</span>
+                                    <span class="text-xs text-green-600 font-medium">✓ Empresa Certificada</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-gray-600 leading-relaxed">Cumplimos con todas las obligaciones en materia de encuestas electorales establecidas por el INE</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Client Logos / Trust Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                    Certificaciones y <span class="gradient-text">Asociaciones</span>
+                </h2>
+                <p class="text-xl text-gray-600">
+                    Respaldados por las instituciones más importantes del sector
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- INE Certification -->
+                <div class="bg-white rounded-xl p-8 shadow-lg text-center card-hover">
+                    <div class="w-24 h-24 bg-gradient-to-br from-[#c41e3a] to-[#8b1a1a] rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-certificate text-4xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">INE</h3>
+                    <p class="text-gray-600 mb-4">Instituto Nacional Electoral</p>
+                    <div class="bg-green-50 text-green-700 py-2 px-4 rounded-full inline-block text-sm font-semibold">
+                        <i class="fas fa-check-circle mr-2"></i>Empresa Certificada
+                    </div>
+                    <p class="text-sm text-gray-500 mt-4">
+                        Cumplimos con todas las obligaciones en materia de encuestas electorales
+                    </p>
+                </div>
+                
+                <!-- Harris Interactive -->
+                <div class="bg-white rounded-xl p-8 shadow-lg text-center card-hover">
+                    <div class="w-24 h-24 bg-gradient-to-br from-[#1e3a5f] to-[#152d4a] rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-handshake text-4xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Harris Interactive</h3>
+                    <p class="text-gray-600 mb-4">Socio Internacional</p>
+                    <div class="bg-blue-50 text-blue-700 py-2 px-4 rounded-full inline-block text-sm font-semibold">
+                        <i class="fas fa-globe mr-2"></i>Desde 1993
+                    </div>
+                    <p class="text-sm text-gray-500 mt-4">
+                        Red global de investigación presente en 17 países
+                    </p>
+                </div>
+                
+                <!-- ESOMAR & ISO -->
+                <div class="bg-white rounded-xl p-8 shadow-lg text-center card-hover">
+                    <div class="w-24 h-24 bg-gradient-to-br from-[#2c5530] to-[#1f3d22] rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-award text-4xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Certificaciones</h3>
+                    <p class="text-gray-600 mb-4">Estándares Internacionales</p>
+                    <div class="space-y-2">
+                        <div class="bg-purple-50 text-purple-700 py-2 px-4 rounded-full inline-block text-sm font-semibold">
+                            <i class="fas fa-star mr-2"></i>ESOMAR
+                        </div>
+                        <div class="bg-amber-50 text-amber-700 py-2 px-4 rounded-full inline-block text-sm font-semibold">
+                            <i class="fas fa-shield-alt mr-2"></i>ISO 9001:2015
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-4">
+                        Calidad y ética en investigación de mercados
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contacto" class="py-20 bg-gradient-to-r from-[#1e3a5f] to-[#2c3e50]">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-6 fade-in">
+                ¿Necesita conocer la opinión pública?
+            </h2>
+            <p class="text-xl text-gray-200 mb-8 fade-in" style="animation-delay: 0.1s">
+                Tomemos un café y conversemos sobre cómo podemos ayudarle a tomar mejores decisiones políticas
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12 fade-in" style="animation-delay: 0.2s">
+                <a href="tel:+525551234567" class="bg-white text-[#1e3a5f] px-8 py-4 rounded-md text-lg font-semibold hover:bg-gray-100 transform hover:scale-105 transition-all inline-flex items-center justify-center">
+                    <i class="fas fa-phone mr-2"></i>
+                    Llamar ahora
+                </a>
+                <a href="mailto:contacto@indemerc.com" class="border-2 border-white text-white px-8 py-4 rounded-md text-lg font-semibold hover:bg-white hover:text-[#1e3a5f] transition-all inline-flex items-center justify-center">
+                    <i class="fas fa-envelope mr-2"></i>
+                    Enviar correo
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-white fade-in" style="animation-delay: 0.3s">
+                <div>
+                    <i class="fas fa-map-marker-alt text-3xl mb-3 text-white/80"></i>
+                    <p class="font-semibold">Ciudad de México</p>
+                    <p class="text-sm text-gray-300">Oficinas centrales</p>
+                </div>
+                <div>
+                    <i class="fas fa-clock text-3xl mb-3 text-white/80"></i>
+                    <p class="font-semibold">Respuesta en 24hrs</p>
+                    <p class="text-sm text-gray-300">Cotización sin compromiso</p>
+                </div>
+                <div>
+                    <i class="fas fa-shield-alt text-3xl mb-3 text-white/80"></i>
+                    <p class="font-semibold">100% Confidencial</p>
+                    <p class="text-sm text-gray-300">Sus datos están seguros</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simple Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p class="text-gray-400">© 2024 Indemerc Mundial, S.A. Todos los derechos reservados.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+
+        // Counter animation
+        const animateCounter = (element, target) => {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current) + (element.dataset.suffix || '');
+            }, 30);
+        };
+
+        // Observe counters
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+                    entry.target.classList.add('counted');
+                    const text = entry.target.textContent;
+                    const number = parseInt(text.replace(/[^0-9]/g, ''));
+                    const suffix = text.includes('+') ? '+' : '';
+                    entry.target.dataset.suffix = suffix;
+                    if (!isNaN(number)) {
+                        animateCounter(entry.target, number);
+                    }
+                }
+            });
+        });
+
+        document.querySelectorAll('.counter').forEach(el => {
+            counterObserver.observe(el);
+        });
+
+        // Parallax effect for hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero-overlay').parentElement;
+            if (hero && scrolled < window.innerHeight) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // Mobile menu
+        const mobileMenuButton = document.createElement('button');
+        mobileMenuButton.className = 'md:hidden text-gray-700 p-2';
+        mobileMenuButton.innerHTML = '<i class="fas fa-bars text-xl"></i>';
+        
+        const nav = document.querySelector('nav .flex.justify-between');
+        nav.appendChild(mobileMenuButton);
+        
+        const mobileMenu = document.createElement('div');
+        mobileMenu.className = 'md:hidden absolute top-16 left-0 right-0 bg-white shadow-lg p-4 space-y-4 hidden';
+        mobileMenu.innerHTML = `
+            <a href="#servicios" class="block text-gray-700 hover:text-[#1e3a5f] transition-colors py-2">Servicios</a>
+            <a href="#nosotros" class="block text-gray-700 hover:text-[#1e3a5f] transition-colors py-2">Nosotros</a>
+            <a href="#contacto" class="block bg-[#1e3a5f] text-white px-6 py-2 rounded-md hover:bg-[#152d4a] transition-colors text-center">Contacto</a>
+        `;
+        
+        document.querySelector('nav').appendChild(mobileMenu);
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking links
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Add hover effect to cards
+        document.querySelectorAll('.card-hover').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
